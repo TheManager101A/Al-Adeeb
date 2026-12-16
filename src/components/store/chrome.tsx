@@ -119,6 +119,7 @@ export function Footer({ phone, address, hours }: { phone?: string; address?: st
           <span className={title}><T ar="حسابات" en="Accounts" /></span>
           <Link href="/account" className="hover:text-white"><T ar="حسابي وطلباتي" en="My account & orders" /></Link>
           <Link href="/wholesale" className="hover:text-white"><T ar="بوابة تجار الجملة" en="Wholesale portal" /></Link>
+          <Link href="/wholesale/apply" className="hover:text-white"><T ar="طلب حساب تاجر" en="Apply for a trader account" /></Link>
           <Link href="/track" className="hover:text-white"><T ar="تتبّع طلبيتك" en="Track your order" /></Link>
           <Link href="/account" className="hover:text-white"><T ar="دخول الموظفين" en="Staff sign in" /></Link>
         </div>
