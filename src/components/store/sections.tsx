@@ -27,8 +27,8 @@ export function Hero({ banner, picks = [] }: { banner?: Banner; picks?: StorePro
           <T ar="مكياج وعناية وعطور ومواد تنظيف وشنط وإكسسوارات، في مكان واحد. اطلب من البيت وبيوصلك لباب الدار، ولو عندك محل ادخل بحساب الجملة وشوف أسعارك الخاصة." en="Makeup, skincare, fragrance, cleaning products, bags and accessories in one place. Order from home and we deliver to your door; shop owners sign in to see their wholesale prices." />
         </p>
         <div className="flex w-full flex-wrap gap-3 sm:w-auto [&>a]:flex-1 sm:[&>a]:flex-none">
-          <Link href="/shop" className="btn btn-primary btn-lg"><T ar="تسوّق الآن" en="Shop now" /></Link>
-          <Link href="/wholesale" className="btn btn-secondary btn-lg"><T ar="أنا تاجر — أسعار الجملة" en="I'm a trader — wholesale prices" /></Link>
+          <Link href="/shop" className="btn btn-primary btn-lg whitespace-nowrap max-sm:px-4 max-sm:text-base"><T ar="تسوّق الآن" en="Shop now" /></Link>
+          <Link href="/wholesale" className="btn btn-secondary btn-lg whitespace-nowrap max-sm:px-4 max-sm:text-base"><T ar="أنا تاجر — أسعار الجملة" en="I'm a trader — wholesale prices" /></Link>
         </div>
       </div>
       <div className="grid w-full min-w-[min(18rem,100%)] max-w-[560px] flex-1 grid-cols-2 gap-2.5 sm:gap-3.5">
@@ -38,7 +38,7 @@ export function Hero({ banner, picks = [] }: { banner?: Banner; picks?: StorePro
           </Link>
         ) : (
           QUADS.map((q, i) => (
-            <Link key={q.label} href={q.href} className={`relative aspect-square overflow-hidden transition hover:-translate-y-0.5 ${q.shape} ${q.bg}`}>
+            <Link key={q.label} href={q.href} className={`relative aspect-[4/3] overflow-hidden transition hover:-translate-y-0.5 sm:aspect-square ${q.shape} ${q.bg}`}>
               {picks[i]?.image ? (
                 <Image src={picks[i].image!} alt="" fill sizes="(min-width:768px) 20vw, 45vw" className="object-cover" />
               ) : (

@@ -29,7 +29,7 @@ export default function TraderLoginPage() {
           </ul>
           <p className="rounded-2xl bg-purple-soft p-4 text-[15px] text-purple">بدك حساب جملة لمحلك؟ تواصل معنا على واتساب أو زورنا بالمعرض.</p>
         </div>
-        <div className="w-full max-w-md flex-1 rounded-[26px] border border-line p-7 shadow-[0_20px_50px_rgba(27,27,53,.08)]">
+        <div className="order-first w-full max-w-md flex-1 rounded-[26px] border border-line p-5 shadow-[0_20px_50px_rgba(27,27,53,.08)] sm:p-7 md:order-none">
           <TraderLoginForm />
         </div>
       </section>

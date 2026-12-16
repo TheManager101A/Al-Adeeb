@@ -10,7 +10,7 @@ export default async function ShopPage() {
   const products = await getAllProducts();
   return (
     <StoreShell>
-      <PageTitle crumbs={[{ label: "الرئيسية", en: "Home", href: "/" }, { label: "آخر المنتجات", en: "Latest products" }]}><T ar="آخر المنتجات" en="Latest products" /></PageTitle>
+      <PageTitle crumbs={[{ label: "الرئيسية", en: "Home", href: "/" }, { label: "كل المنتجات", en: "All products" }]}><T ar="كل المنتجات" en="All products" /></PageTitle>
       <section className="mx-auto max-w-[1320px] px-4 py-10 md:px-6">
         <ProductGrid products={products} />
       </section>
