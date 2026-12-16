@@ -49,22 +49,22 @@ export function Header() {
     <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
       <div className="w-full flex flex-wrap items-center gap-3 px-3 py-2.5 sm:gap-5 sm:px-4 md:px-8 xl:px-12">
         <Logo />
-        <form action="/search" role="search" className="order-3 flex min-h-12 w-full items-center gap-2 rounded-2xl bg-mist px-4 text-muted md:order-none md:w-auto md:flex-1">
+        <form action="/search" role="search" className="order-3 flex min-h-12 w-full min-w-0 items-center gap-2 rounded-2xl bg-mist px-4 text-muted md:order-none md:w-auto md:flex-1 md:basis-40">
           <SearchIcon />
           <label htmlFor="site-q" className="sr-only"><T ar="بحث" en="Search" /></label>
           <SearchField />
         </form>
-        <div className="ms-auto flex items-center gap-1 md:ms-0">
-          <Socials className="hidden md:flex" />
+        <div className="ms-auto flex shrink-0 items-center gap-1 md:ms-0">
+          <Socials className="hidden xl:flex" />
           <LangSwitch />
-          <Link href="/account" className="hidden min-h-11 items-center gap-2 rounded-xl px-3 font-semibold text-navy hover:bg-mist sm:flex">
+          <Link href="/account" className="hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-xl px-3 font-semibold text-navy hover:bg-mist sm:flex">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg>
             <T ar="حسابي" en="Account" />
           </Link>
           <Link href="/account" aria-label="حسابي" className={`${iconBtn} sm:hidden`}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg>
           </Link>
-          <Link href="/wholesale" className="hidden min-h-11 items-center rounded-xl bg-purple-soft px-3.5 font-semibold text-purple hover:bg-purple hover:text-white lg:flex">
+          <Link href="/wholesale" className="hidden min-h-11 items-center whitespace-nowrap rounded-xl bg-purple-soft px-3.5 font-semibold text-purple hover:bg-purple hover:text-white lg:flex">
             <T ar="دخول التجار" en="Traders" />
           </Link>
           <Link href="/wishlist" aria-label="قائمة الأمنيات" className={`${iconBtn} hidden sm:flex`}>
