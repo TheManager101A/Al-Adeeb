@@ -22,6 +22,7 @@ export function TraderLoginForm() {
       </label>
       <Msg s={s} />
       <button disabled={pending} className="btn btn-purple btn-lg btn-block">{pending ? "..." : "دخول بوابة الجملة"}</button>
+      <p className="text-center text-[15px]">ما عندك حساب؟ <a href="/wholesale/apply" className="font-bold text-purple underline">قدّم طلب حساب تاجر</a></p>
     </form>
   );
 }

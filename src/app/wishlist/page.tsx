@@ -7,20 +7,20 @@ import { T } from "@/lib/i18n";
 import { PageTitle, StoreShell } from "@/components/store/shell";
 import { getProductsByIds } from "@/lib/store";
 
-export const metadata: Metadata = { title: "قائمة الأمنيات | معرض الأديب" };
+export const metadata: Metadata = { title: "المفضلة | معرض الأديب" };
 
 async function Content() {
   const { signedIn, ids } = await getWishlistIds();
   if (!signedIn) return <p className="text-lg"><T ar="سجّل دخولك عشان تحفظ منتجاتك المفضلة." en="Sign in to save your favourite products." /> <Link href="/account" className="font-bold text-brand underline"><T ar="تسجيل الدخول" en="Sign in" /></Link></p>;
   const products = await getProductsByIds(ids);
-  if (!products.length) return <p className="text-lg text-muted"><T ar="قائمتك فاضية. اضغط على القلب بجنب أي منتج لإضافته." en="Your wishlist is empty. Tap the heart next to any product to add it." /></p>;
+  if (!products.length) return <p className="text-lg text-muted"><T ar="قائمتك فاضية. اضغط على القلب بجنب أي منتج لإضافته." en="Your favourites list is empty. Tap the heart next to any product to add it." /></p>;
   return <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">{products.map((p) => <ProductCard key={p.id} product={p} />)}</div>;
 }
 
 export default function Page() {
   return (
     <StoreShell>
-      <PageTitle crumbs={[{ label: "الرئيسية", en: "Home", href: "/" }, { label: "قائمة الأمنيات", en: "Wishlist" }]}><T ar="قائمة الأمنيات" en="Wishlist" /></PageTitle>
+      <PageTitle crumbs={[{ label: "الرئيسية", en: "Home", href: "/" }, { label: "المفضلة", en: "Favourites" }]}><T ar="المفضلة" en="Favourites" /></PageTitle>
       <section className="w-full px-4 py-10 md:px-8 xl:px-12">
         <Suspense fallback={<div className="h-40" />}><Content /></Suspense>
       </section>

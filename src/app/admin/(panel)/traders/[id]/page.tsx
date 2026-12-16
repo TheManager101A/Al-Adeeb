@@ -27,7 +27,7 @@ async function Trader({ params }: { params: Promise<{ id: string }> }) {
   return (
     <div className="flex flex-col gap-5">
       <Link href="/admin/traders" className="text-brand">← تجار الجملة</Link>
-      <div><h1 className="font-display text-3xl font-extrabold text-navy">{t.shop_name}</h1><p className="text-muted">{[t.owner_name, t.city, t.phone].filter(Boolean).join(" · ")}</p></div>
+      <div><h1 className="font-display text-3xl font-extrabold text-navy">{t.shop_name}</h1><p className="text-muted">{[t.owner_name, t.governorate, t.city, t.village, t.phone].filter(Boolean).join(" · ")}</p>{t.id_number && <p className="text-sm text-muted">رقم الهوية: <span dir="ltr">{t.id_number}</span></p>}</div>
       <div className="grid gap-4 sm:grid-cols-3">
         <Stat label="الرصيد المستحق" value={money(balance)} hint={Number(t.credit_limit) > 0 ? `سقف الدين ${money(t.credit_limit)}` : "بدون سقف"} />
         <Stat label="قائمة الأسعار" value={t.price_tier === "vip" ? "كبار التجار" : "جملة عادية"} />

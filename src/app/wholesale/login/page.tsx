@@ -27,7 +27,10 @@ export default function TraderLoginPage() {
             <li>• الطلبية بتوصل للإدارة فوراً وبتتابع حالتها</li>
             <li>• كشف حساب واضح بطلبياتك ودفعاتك</li>
           </ul>
-          <p className="rounded-2xl bg-purple-soft p-4 text-[15px] text-purple">بدك حساب جملة لمحلك؟ تواصل معنا على واتساب أو زورنا بالمعرض.</p>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-purple-soft p-4">
+            <span className="text-[15px] text-purple">تاجر جديد وما عندك حساب؟</span>
+            <a href="/wholesale/apply" className="btn btn-purple btn-sm">قدّم طلب حساب تاجر</a>
+          </div>
         </div>
         <div className="order-first w-full max-w-md flex-1 rounded-[26px] border border-line p-5 shadow-[0_20px_50px_rgba(27,27,53,.08)] sm:p-7 md:order-none">
           <TraderLoginForm />

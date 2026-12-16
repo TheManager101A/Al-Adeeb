@@ -35,7 +35,7 @@ async function Content() {
       <p><T ar="أهلاً" en="Welcome" /> <strong className="text-navy">{c?.full_name ?? data.user.email}</strong></p>
       <p dir="ltr" className="text-start text-muted">{data.user.email}</p>
       {c?.phone && <p dir="ltr" className="text-start">{c.phone}</p>}
-      <Link href="/wishlist" className="font-bold text-brand underline"><T ar="قائمة الأمنيات" en="Wishlist" /></Link>
+      <Link href="/wishlist" className="font-bold text-brand underline"><T ar="المفضلة" en="Favourites" /></Link>
       <form action={customerSignOut}><button className="btn btn-secondary"><T ar="تسجيل الخروج" en="Sign out" /></button></form>
     </div>
     <section aria-labelledby="my-orders" className="flex flex-col gap-3">

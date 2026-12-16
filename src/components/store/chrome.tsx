@@ -67,7 +67,7 @@ export function Header({ logo }: { logo?: React.ReactNode }) {
           <Link href="/wholesale" className="hidden min-h-11 items-center whitespace-nowrap rounded-xl bg-purple-soft px-3.5 font-semibold text-purple hover:bg-purple hover:text-white lg:flex">
             <T ar="دخول التجار" en="Traders" />
           </Link>
-          <Link href="/wishlist" aria-label="قائمة الأمنيات" className={`${iconBtn} hidden sm:flex`}>
+          <Link href="/wishlist" aria-label="المفضلة" className={`${iconBtn} hidden sm:flex`}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z" /></svg>
           </Link>
           <CartButton className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand text-white transition hover:bg-brand-deep" />

@@ -143,4 +143,9 @@ export const HE: Record<string, string> = {
   "at saving prices": "במחירים חסכוניים",
   "for less": "בפחות כסף",
   "Language": "שפה",
+  "Apply for a trader account": "מגישים בקשה לחשבון סוחר",
+  "Favourites": "מועדפים",
+  "Add to favourites": "הוספה למועדפים",
+  "Remove from favourites": "הסרה מהמועדפים",
+  "Your favourites list is empty. Tap the heart next to any product to add it.": "רשימת המועדפים ריקה. לחצו על הלב ליד מוצר כדי להוסיף אותו.",
 };

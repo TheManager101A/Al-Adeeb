@@ -470,3 +470,32 @@ export async function recordExpense(_p: FS, fd: FormData): Promise<FS> {
   revalidatePath("/admin/reports");
   return { ok: "تم تسجيل المصروف" };
 }
+
+/* ---------- trader applications (owner decides) ---------- */
+export type ApproveState = FS & { email?: string; password?: string; whatsapp?: string };
+const APPLICATION_ERR = { ...STAFF_ERR, already_decided: "هذا الطلب انحسم من قبل" };
+
+export async function approveApplication(_p: ApproveState, fd: FormData): Promise<ApproveState> {
+  await guard(["owner"]);
+  const email = str(fd, "email").toLowerCase();
+  const password = str(fd, "password");
+  const db = await createServerSupabase();
+  const { error } = await db.rpc("adeeb_approve_trader_application", {
+    p_application: str(fd, "id"), p_email: email, p_password: password,
+    p_credit_limit: Math.max(0, num(fd, "limit") || 0), p_tier: str(fd, "tier") === "vip" ? "vip" : "standard", p_note: str(fd, "note") || null,
+  });
+  if (error) return fail(error, APPLICATION_ERR);
+  revalidatePath("/admin/traders");
+  const phone = str(fd, "phone").replace(/\D/g, "").replace(/^0/, "970");
+  const msg = `أهلاً ${str(fd, "name")}، تمت الموافقة على طلب حساب التاجر في معرض الأديب.\nالإيميل: ${email}\nكلمة السر المؤقتة: ${password}\nادخل من صفحة التجار وغيّر كلمة السر أول مرة.`;
+  return { ok: "تم فتح الحساب", email, password, whatsapp: phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : undefined };
+}
+
+export async function rejectApplication(_p: FS, fd: FormData): Promise<FS> {
+  await guard(["owner"]);
+  const db = await createServerSupabase();
+  const { error } = await db.rpc("adeeb_reject_trader_application", { p_application: str(fd, "id"), p_note: str(fd, "note") || null });
+  if (error) return fail(error, APPLICATION_ERR);
+  revalidatePath("/admin/traders");
+  return { ok: "تم رفض الطلب" };
+}

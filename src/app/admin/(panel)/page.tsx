@@ -16,9 +16,10 @@ const BAR_COLORS = ["bg-purple", "bg-brand", "bg-orange", "bg-navy", "bg-yellow"
 export default async function Dashboard() {
   await requireStaff(["owner", "accountant"]);
   const db = await createServerSupabase();
-  const [{ data }, recent] = await Promise.all([
+  const [{ data }, recent, apps] = await Promise.all([
     db.rpc("adeeb_dashboard_today"),
     db.from("adeeb_orders").select("id, number, customer_name, total, status, channel").order("created_at", { ascending: false }).limit(8),
+    db.from("adeeb_trader_applications").select("id", { count: "exact", head: true }).eq("status", "pending"),
   ]);
   const d = (data ?? {}) as Partial<Dash>;
   const week = d.week ?? [];
@@ -34,6 +35,11 @@ export default async function Dashboard() {
         <div><h1 className="font-display text-3xl font-extrabold text-navy">لوحة التحكم</h1><p className="text-muted">{today} · ملخص اليوم</p></div>
         <div className="flex gap-2"><Link href="/admin/pos" className="btn btn-primary">فتح نقطة البيع</Link><Link href="/admin/products/new" className="btn btn-secondary">+ إضافة بضاعة</Link></div>
       </div>
+      {(apps.count ?? 0) > 0 && (
+        <Link href="/admin/traders" className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-purple-soft px-5 py-4 font-bold text-purple">
+          <span>في {apps.count} طلب حساب تاجر جديد بانتظار مراجعتك</span><span>مراجعة الطلبات ←</span>
+        </Link>
+      )}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="مبيعات اليوم" value={money(d.sales_total ?? 0)} hint={`كاشير ${money(d.sales_pos ?? 0)} · أونلاين ${money(d.sales_online ?? 0)} · جملة ${money(d.sales_wholesale ?? 0)}`} />
         <Stat label="طلبيات جملة جديدة" value={String(d.new_wholesale ?? 0)} hint="بانتظار التأكيد" />

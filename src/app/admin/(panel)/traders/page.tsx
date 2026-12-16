@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { createTrader } from "@/app/admin/modules";
 import { ActionForm, Field, inputCls } from "@/components/admin/action-form";
+import { ApplicationCard, type Application } from "@/components/admin/applications";
 import { Card, Stat, money, td, th } from "@/components/admin/bits";
 import { requireStaff } from "@/lib/auth";
 import { createServerSupabase } from "@/lib/supabase/server";
@@ -10,12 +11,14 @@ import { daysAgoISO } from "@/lib/tz";
 async function Content() {
   const staff = await requireStaff(["owner", "accountant"]);
   const db = await createServerSupabase();
-  const [{ data: traders }, { data: ledger }, { data: month }] = await Promise.all([
+  const [{ data: traders }, { data: ledger }, { data: month }, { data: apps }] = await Promise.all([
     db.from("adeeb_traders").select("id, shop_name, owner_name, email, phone, city, credit_limit, price_tier, active").order("shop_name"),
     db.from("adeeb_trader_ledger").select("trader_id, amount").limit(20000),
     db.from("adeeb_orders").select("trader_id, total, created_at").eq("channel", "wholesale").not("status", "in", "(cancelled,returned,new)")
       .gte("created_at", daysAgoISO(30)).limit(5000),
+    db.from("adeeb_trader_applications").select("*").eq("status", "pending").order("created_at"),
   ]);
+  const pending: Application[] = (apps ?? []).map((a) => ({ ...a, full_name: [a.first_name, a.father_name, a.grandfather_name, a.family_name].join(" ") }));
   const bal = new Map<string, number>();
   (ledger ?? []).forEach((l) => bal.set(l.trader_id, (bal.get(l.trader_id) ?? 0) + Number(l.amount)));
   const owed = [...bal.values()].reduce((a, b) => a + Math.max(0, b), 0);
@@ -23,6 +26,13 @@ async function Content() {
   const sales = (month ?? []).reduce((a, o) => a + Number(o.total), 0);
   return (
     <div className="flex flex-col gap-5">
+      {pending.length > 0 && (
+        <section className="flex flex-col gap-3 rounded-[22px] bg-purple-soft p-4 md:p-5">
+          <h2 className="font-display text-xl font-bold text-purple">طلبات حسابات جديدة ({pending.length})</h2>
+          <p className="text-sm text-muted">تأكد من الاسم ورقم الهوية بالتواصل مع التاجر قبل الموافقة.</p>
+          {pending.map((a) => <ApplicationCard key={a.id} app={a} canDecide={staff.role === "owner"} />)}
+        </section>
+      )}
       <div className="grid gap-4 sm:grid-cols-3">
         <Stat label="حسابات جملة فعّالة" value={String((traders ?? []).filter((t) => t.active).length)} hint={`${(traders ?? []).filter((t) => !t.active).length} موقوفة`} />
         <Stat label="ديون التجار المستحقة" value={money(owed)} hint={over ? `${over} تجاوزوا سقف الدين` : "ولا تاجر متجاوز السقف"} />

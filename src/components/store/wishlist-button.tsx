@@ -20,7 +20,7 @@ export function WishlistButton({ productId, className }: { productId: string; cl
   }, [productId]);
   return (
     <button
-      aria-label={saved ? t("إزالة من قائمة الأمنيات", "Remove from wishlist") : t("إضافة إلى قائمة الأمنيات", "Add to wishlist")}
+      aria-label={saved ? t("إزالة من المفضلة", "Remove from favourites") : t("إضافة إلى المفضلة", "Add to favourites")}
       aria-pressed={saved}
       disabled={pending}
       className={className}

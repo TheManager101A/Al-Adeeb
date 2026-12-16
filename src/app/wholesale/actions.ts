@@ -68,3 +68,47 @@ export async function placeWholesaleOrder(items: { variantId: string; cartons: n
   revalidatePath("/wholesale", "layout");
   return { ok: "وصلت طلبيتك للإدارة", number: Number(data[0].order_number), total: Number(data[0].order_total) };
 }
+
+/* ---------- new trader applications (no account needed) ---------- */
+export type ApplyState = { error?: string; number?: number; values?: Record<string, string> };
+
+const APPLY_ERR: Record<string, string> = {
+  invalid_name: "اكتب الاسم الرباعي كامل (الاسم، اسم الأب، اسم الجد، اسم العائلة)",
+  invalid_id_number: "رقم الهوية لازم يكون 9 أرقام",
+  invalid_phone: "اكتب رقم جوال صحيح",
+  invalid_governorate: "اختر المحافظة",
+  invalid_city: "اكتب المدينة أو البلدة",
+  too_long: "أحد الحقول طويل كثير",
+  already_pending: "في طلب سابق بنفس رقم الهوية قيد المراجعة. انتظر رد الإدارة.",
+  already_trader: "رقم الهوية هذا إله حساب تاجر. ادخل بحسابك أو تواصل مع الإدارة.",
+  busy: "في ضغط على الطلبات، جرّب بعد شوي.",
+};
+
+export async function submitTraderApplication(_p: ApplyState, fd: FormData): Promise<ApplyState> {
+  const keys = ["first", "father", "grandfather", "family", "id_number", "phone", "shop", "governorate", "city", "village", "address", "notes"];
+  const v = Object.fromEntries(keys.map((k) => [k, String(fd.get(k) ?? "").trim()]));
+  if (fd.get("consent") !== "on") return { error: "لازم توافق على استخدام معلوماتك لفتح الحساب", values: v };
+  const db = await createServerSupabase();
+  const { data, error } = await db.rpc("adeeb_submit_trader_application", {
+    p_first: v.first, p_father: v.father, p_grandfather: v.grandfather, p_family: v.family, p_id_number: v.id_number,
+    p_phone: v.phone, p_shop: v.shop, p_governorate: v.governorate, p_city: v.city, p_village: v.village,
+    p_address: v.address, p_notes: v.notes,
+  });
+  if (error) {
+    const k = Object.keys(APPLY_ERR).find((x) => error.message.includes(x));
+    return { error: k ? APPLY_ERR[k] : "ما قدرت أرسل الطلب، جرّب مرة ثانية", values: v };
+  }
+  return { number: Number(data) };
+}
+
+export type StatusState = { error?: string; status?: string; note?: string | null };
+export async function checkApplication(_p: StatusState, fd: FormData): Promise<StatusState> {
+  const num = Number(String(fd.get("number") ?? "").replace(/\D/g, ""));
+  const idn = String(fd.get("id_number") ?? "");
+  if (!num || !idn) return { error: "اكتب رقم الطلب ورقم الهوية" };
+  const db = await createServerSupabase();
+  const { data } = await db.rpc("adeeb_application_status", { p_number: num, p_id_number: idn });
+  const row = data?.[0];
+  if (!row) return { error: "ما لقينا طلب بهالرقم ورقم الهوية" };
+  return { status: row.status, note: row.decision_note };
+}

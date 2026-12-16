@@ -74,7 +74,7 @@ export function CategoryTiles() {
 /** Dark band that explains wholesale accounts. */
 export function WholesaleBand() {
   const steps = [
-    { n: "1", c: "text-yellow", ar: "تاخذ حسابك من الإدارة", en: "Get your account from us" },
+    { n: "1", c: "text-yellow", ar: "تقدّم طلب حساب تاجر", en: "Apply for a trader account" },
     { n: "2", c: "text-orange", ar: "تختار البضاعة بأسعار الجملة", en: "Pick goods at wholesale prices" },
     { n: "3", c: "text-[#f28cbb]", ar: "طلبيتك بتوصل للمالك فورًا", en: "Your order reaches the owner at once" },
   ];
@@ -93,7 +93,8 @@ export function WholesaleBand() {
               <span className="text-[15px]"><T ar={s.ar} en={s.en} /></span>
             </div>
           ))}
-          <Link href="/wholesale" className="btn btn-yellow sm:col-span-3"><T ar="دخول بوابة التجار" en="Enter the traders' portal" /></Link>
+          <Link href="/wholesale" className="btn btn-yellow sm:col-span-2"><T ar="دخول بوابة التجار" en="Enter the traders' portal" /></Link>
+          <Link href="/wholesale/apply" className="btn border-2 border-white/40 text-white hover:bg-white hover:text-navy"><T ar="طلب حساب تاجر" en="Apply for an account" he="בקשה לחשבון סוחר" /></Link>
         </div>
       </div>
     </section>
