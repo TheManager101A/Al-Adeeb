@@ -1,11 +1,19 @@
 import { Suspense } from "react";
 import { T } from "@/lib/i18n";
 import { getStoreSettings } from "@/lib/settings";
+import { getTrader } from "@/lib/trader";
+import { Logo } from "./brand";
 import { Footer, Header, WhatsAppFab } from "./chrome";
 
 async function Whats() {
   const { whatsapp } = await getStoreSettings();
   return whatsapp ? <WhatsAppFab number={whatsapp} /> : null;
+}
+
+/** Signed-in wholesale traders go back to their own portal from the logo; everyone else to the store home. */
+async function HomeLogo() {
+  const trader = await getTrader();
+  return <Logo href={trader ? "/wholesale" : "/"} />;
 }
 
 async function Foot() {
@@ -16,7 +24,7 @@ async function Foot() {
 export function StoreShell({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Header />
+      <Header logo={<Suspense fallback={<Logo />}><HomeLogo /></Suspense>} />
       <main>{children}</main>
       <Suspense fallback={<Footer />}><Foot /></Suspense>
       <Suspense fallback={null}><Whats /></Suspense>

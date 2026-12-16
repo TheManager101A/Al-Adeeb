@@ -44,11 +44,11 @@ const SearchIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
 );
 
-export function Header() {
+export function Header({ logo }: { logo?: React.ReactNode }) {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
       <div className="w-full flex flex-wrap items-center gap-3 px-3 py-2.5 sm:gap-5 sm:px-4 md:px-8 xl:px-12">
-        <Logo />
+        {logo ?? <Logo />}
         <form action="/search" role="search" className="order-3 flex min-h-12 w-full min-w-0 items-center gap-2 rounded-2xl bg-mist px-4 text-muted md:order-none md:w-auto md:flex-1 md:basis-40">
           <SearchIcon />
           <label htmlFor="site-q" className="sr-only"><T ar="بحث" en="Search" /></label>
