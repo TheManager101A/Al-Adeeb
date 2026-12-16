@@ -27,7 +27,7 @@ async function Content() {
   return (
     <>
       <TraderBand trader={trader} active="/wholesale/orders" />
-      <section className="mx-auto flex max-w-[1320px] flex-col gap-4 px-4 py-8 md:px-6">
+      <section className="w-full flex flex-col gap-4 px-4 py-8 md:px-8 xl:px-12">
         {orders.map((o) => {
           const st = STATUS[o.status] ?? [o.status, "bg-mist"];
           return (

@@ -57,7 +57,7 @@ export default function AccountPage() {
   return (
     <StoreShell>
       <PageTitle crumbs={[{ label: "الرئيسية", en: "Home", href: "/" }, { label: "حسابي", en: "My account" }]}><T ar="حسابي" en="My account" /></PageTitle>
-      <section className="mx-auto max-w-5xl px-4 py-10 md:px-8">
+      <section className="w-full px-4 py-10 md:px-8 xl:px-12">
         <Suspense fallback={<div className="h-64" />}><Content /></Suspense>
       </section>
     </StoreShell>

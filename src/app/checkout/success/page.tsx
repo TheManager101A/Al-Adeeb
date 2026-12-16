@@ -15,7 +15,7 @@ export default function SuccessPage({ searchParams }: { searchParams: Promise<{ 
   return (
     <StoreShell>
       <PageTitle><T ar="تم استلام طلبك" en="Order received" /></PageTitle>
-      <section className="mx-auto max-w-[1320px] px-4 md:px-6">
+      <section className="w-full px-4 md:px-8 xl:px-12">
         <Suspense fallback={<div className="h-64" />}>
           <Content searchParams={searchParams} />
         </Suspense>

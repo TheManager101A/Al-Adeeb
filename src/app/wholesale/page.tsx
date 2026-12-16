@@ -20,7 +20,7 @@ async function Content() {
   return (
     <>
       <TraderBand trader={trader} active="/wholesale" />
-      <section className="mx-auto max-w-[1320px] px-4 py-8 md:px-6">
+      <section className="w-full px-4 py-8 md:px-8 xl:px-12">
         {items.length ? (
           <WholesaleOrderTable items={items} categories={(cats.data ?? []).filter((c) => used.has(c.id)).map((c) => ({ id: c.id, name: c.name_ar }))} />
         ) : (

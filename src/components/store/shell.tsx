@@ -34,7 +34,7 @@ export function PageTitle({ children, crumbs, tone = "pink" }: { children: React
   const bg = tone === "purple" ? "bg-purple-soft" : tone === "mist" ? "bg-mist" : "bg-pink-soft";
   return (
     <div className={bg}>
-      <div className="mx-auto max-w-[1320px] px-4 py-8 md:px-6">
+      <div className="w-full px-4 py-8 md:px-8 xl:px-12">
         {crumbs && (
           <nav aria-label="مسار التنقل" className="mb-2 flex flex-wrap gap-2 text-sm text-muted">
             {crumbs.map((c, i) => (

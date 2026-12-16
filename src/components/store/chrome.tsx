@@ -22,7 +22,7 @@ const iconBtn =
 export function TopBar({ text }: { text?: string }) {
   return (
     <div className="bg-navy text-[13.5px] text-cream">
-      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-3 px-4 py-1.5 md:px-6">
+      <div className="w-full flex flex-wrap items-center justify-between gap-3 px-4 py-1.5 md:px-8 xl:px-12">
         <div className="flex items-center text-white">
           <a href="#" aria-label="Facebook" className="flex h-9 w-9 items-center justify-center"><Facebook /></a>
           <a href="#" aria-label="Instagram" className="flex h-9 w-9 items-center justify-center"><Instagram /></a>
@@ -43,7 +43,7 @@ const SearchIcon = () => (
 export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-3 px-3 py-2.5 sm:gap-5 sm:px-4 md:px-6">
+      <div className="w-full flex flex-wrap items-center gap-3 px-3 py-2.5 sm:gap-5 sm:px-4 md:px-8 xl:px-12">
         <Logo />
         <form action="/search" role="search" className="order-3 flex min-h-12 w-full items-center gap-2 rounded-2xl bg-mist px-4 text-muted md:order-none md:w-auto md:flex-1">
           <SearchIcon />
@@ -80,7 +80,7 @@ export function Header() {
           </details>
         </div>
       </div>
-      <nav aria-label="الأقسام" className="mx-auto hidden max-w-[1320px] flex-wrap gap-1.5 px-6 pb-3 text-[15px] font-medium lg:flex">
+      <nav aria-label="الأقسام" className="w-full hidden flex-wrap gap-1.5 px-4 pb-3 text-[15px] font-medium md:px-8 lg:flex xl:px-12">
         {MENU.map((m, i) => (
           <Link key={m.href} href={m.href} className={`rounded-full px-4 py-1.5 transition ${i === 0 ? "bg-navy text-white hover:bg-brand" : "text-navy hover:bg-mist"}`}>
             <T ar={m.label} en={m.en} />
@@ -96,7 +96,7 @@ export function Footer({ phone, address, hours }: { phone?: string; address?: st
   const title = "font-display text-[17px] font-bold text-white";
   return (
     <footer className="bg-navy">
-      <div className="mx-auto flex max-w-[1320px] flex-wrap gap-10 px-4 pb-7 pt-12 md:px-6">
+      <div className="w-full flex flex-wrap gap-10 px-4 pb-7 pt-12 md:px-8 xl:px-12">
         <div className="flex min-w-[min(18rem,100%)] flex-[2] flex-col items-start gap-3.5 text-[#d9d6e6]">
           <Logo rounded />
           <p className="max-w-sm leading-7"><T ar="معرض الأديب للكوزمتكس ومواد التنظيف. مفرق للبيت وجملة للمحلات." en="Al-Adeeb cosmetics and cleaning products. Retail for homes, wholesale for shops." /></p>
@@ -127,7 +127,7 @@ export function Footer({ phone, address, hours }: { phone?: string; address?: st
           <Link href="/refund-returns" className="hover:text-white"><T ar="سياسة التبديل والإرجاع" en="Exchange & return policy" /></Link>
         </div>
       </div>
-      <div className="mx-auto flex max-w-[1320px] flex-wrap justify-between gap-2 border-t border-navy-2 px-4 py-4 text-sm text-[#d9d6e6] md:px-6">
+      <div className="w-full flex flex-wrap justify-between gap-2 border-t border-navy-2 px-4 py-4 text-sm text-[#d9d6e6] md:px-8 xl:px-12">
         <span>© 2026 <T ar="معرض الأديب" en="Al-Adeeb" /></span>
         <span dir="ltr">Designed &amp; built by <b className="text-cream">The Manager</b></span>
       </div>

@@ -18,7 +18,7 @@ export default function TraderLoginPage() {
     <StoreShell>
       <Suspense fallback={null}><AlreadyIn /></Suspense>
       <PageTitle tone="purple" crumbs={[{ label: "الرئيسية", en: "Home", href: "/" }, { label: "بوابة تجار الجملة", en: "Wholesale portal" }]}>بوابة تجار الجملة</PageTitle>
-      <section className="mx-auto flex max-w-[1100px] flex-wrap items-start gap-10 px-4 py-10 md:px-6">
+      <section className="flex w-full flex-wrap items-start gap-10 px-4 py-10 md:px-8 xl:px-12">
         <div className="flex min-w-[min(20rem,100%)] flex-1 flex-col gap-4 text-[17px] leading-8">
           <h2 className="font-display text-2xl font-extrabold text-navy">أسعار الجملة لأصحاب المحلات</h2>
           <p className="text-muted">حسابات الجملة بتنعمل من المالك فقط. ادخل بالبريد وكلمة السر اللي استلمتهم من الإدارة، وبتشوف أسعارك الخاصة والكميات بالكرتونة.</p>

@@ -27,7 +27,7 @@ export default function SearchPage({ searchParams }: { searchParams: Promise<{ q
   return (
     <StoreShell>
       <PageTitle crumbs={[{ label: "الرئيسية", en: "Home", href: "/" }, { label: "بحث", en: "Search" }]}><T ar="بحث" en="Search" /></PageTitle>
-      <section className="mx-auto max-w-[1320px] px-4 py-10 md:px-6">
+      <section className="w-full px-4 py-10 md:px-8 xl:px-12">
         <SearchBox />
         <Suspense fallback={<div className="h-40" />}><Results sp={searchParams} /></Suspense>
       </section>

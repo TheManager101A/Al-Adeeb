@@ -69,7 +69,7 @@ export function ProductView({ product }: { product: ProductDetail }) {
     } ${disabled ? "cursor-not-allowed text-muted line-through opacity-50" : ""}`;
 
   return (
-    <section className="mx-auto max-w-[1320px] px-4 py-8 md:px-6">
+    <section className="w-full px-4 py-8 md:px-8 xl:px-12">
       <nav aria-label={t("مسار التنقل", "Breadcrumb")} className="mb-6 flex flex-wrap gap-2 text-sm text-muted">
         <Link href="/" className="hover:text-brand">{t("الرئيسية", "Home")}</Link>/
         {product.category && (<><Link href={`/c/${product.category.slug}`} className="hover:text-brand">{t(product.category.name, product.category.nameEn)}</Link>/</>)}

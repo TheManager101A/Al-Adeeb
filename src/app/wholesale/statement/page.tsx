@@ -18,7 +18,7 @@ async function Content() {
   return (
     <>
       <TraderBand trader={trader} active="/wholesale/statement" />
-      <section className="mx-auto max-w-[1320px] px-4 py-8 md:px-6">
+      <section className="w-full px-4 py-8 md:px-8 xl:px-12">
         <div className="overflow-x-auto rounded-[18px] border border-line">
           <table className="w-full min-w-[640px] border-separate border-spacing-0 text-[15px]">
             <thead>

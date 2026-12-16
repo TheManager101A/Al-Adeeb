@@ -15,7 +15,7 @@ export async function TraderBand({ trader, active }: { trader: Trader; active: s
   const s = await getTraderSummary(trader.id);
   return (
     <div className="bg-purple text-white">
-      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-4 py-6 md:px-6">
+      <div className="w-full flex flex-wrap items-center justify-between gap-4 px-4 py-6 md:px-8 xl:px-12">
         <div>
           <p className="text-sm font-semibold text-cream">بوابة تجار الجملة{trader.tier === "vip" ? " · كبار التجار" : ""}</p>
           <h1 className="font-display text-2xl font-extrabold sm:text-3xl">أهلًا، {trader.shopName}</h1>
@@ -28,7 +28,7 @@ export async function TraderBand({ trader, active }: { trader: Trader; active: s
           <form action={traderSignOut} className="self-center"><button className="btn btn-light btn-sm">خروج</button></form>
         </div>
       </div>
-      <nav aria-label="بوابة الجملة" className="mx-auto flex max-w-[1320px] flex-wrap gap-1 px-4 md:px-6">
+      <nav aria-label="بوابة الجملة" className="w-full flex flex-wrap gap-1 px-4 md:px-8 xl:px-12">
         {TABS.map((t) => (
           <Link key={t.href} href={t.href} aria-current={active === t.href ? "page" : undefined}
             className={`rounded-t-2xl px-3.5 py-3 text-[15px] font-semibold sm:px-5 sm:text-base ${active === t.href ? "bg-white text-navy" : "text-white hover:bg-white/10"}`}>

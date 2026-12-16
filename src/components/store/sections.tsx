@@ -16,7 +16,7 @@ const QUADS = [
 /** Hero: copy on one side, the logo's four coloured squares (with product photos when there are any) on the other. */
 export function Hero({ banner, picks = [] }: { banner?: Banner; picks?: StoreProduct[] }) {
   return (
-    <section className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-8 px-4 pb-6 pt-6 md:gap-10 md:px-6 md:pt-12">
+    <section className="w-full flex flex-wrap items-center gap-8 px-4 pb-6 pt-6 md:gap-10 md:px-8 xl:px-12 md:pt-12">
       <div className="flex min-w-[min(20rem,100%)] flex-1 flex-col items-start gap-5">
         <span className="rounded-full bg-yellow-soft px-4 py-1.5 text-sm font-semibold text-navy"><T ar="مفرق للبيت · جملة للمحلات" en="Retail for homes · Wholesale for shops" /></span>
         <h1 className="font-display text-[2rem] font-extrabold leading-[1.3] text-navy sm:text-5xl lg:text-[3.4rem]">
@@ -31,7 +31,7 @@ export function Hero({ banner, picks = [] }: { banner?: Banner; picks?: StorePro
           <Link href="/wholesale" className="btn btn-secondary btn-lg whitespace-nowrap max-sm:px-4 max-sm:text-base"><T ar="أنا تاجر — أسعار الجملة" en="I'm a trader — wholesale prices" /></Link>
         </div>
       </div>
-      <div className="grid w-full min-w-[min(18rem,100%)] max-w-[560px] flex-1 grid-cols-2 gap-2.5 sm:gap-3.5">
+      <div className="grid w-full min-w-[min(18rem,100%)] max-w-[560px] flex-1 2xl:max-w-[720px] grid-cols-2 gap-2.5 sm:gap-3.5">
         {banner ? (
           <Link href={banner.href ?? "/shop"} className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-[28px] bg-mist">
             <Image src={banner.image} alt={banner.title ?? ""} fill sizes="(min-width:768px) 40vw, 90vw" className="object-cover" priority />
@@ -55,7 +55,7 @@ export function Hero({ banner, picks = [] }: { banner?: Banner; picks?: StorePro
 
 export function CategoryTiles() {
   return (
-    <section className="mx-auto max-w-[1320px] px-4 pt-6 md:px-6">
+    <section className="w-full px-4 pt-6 md:px-8 xl:px-12">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {CATEGORY_TILES.map((c) => (
           <Link key={c.href} href={c.href} className={`flex flex-col gap-2 rounded-[20px] p-4 transition hover:-translate-y-0.5 sm:p-5 ${c.soft}`}>
@@ -79,7 +79,7 @@ export function WholesaleBand() {
     { n: "3", c: "text-[#f28cbb]", ar: "طلبيتك بتوصل للمالك فورًا", en: "Your order reaches the owner at once" },
   ];
   return (
-    <section className="mx-auto max-w-[1320px] px-4 pt-14 md:px-6">
+    <section className="w-full px-4 pt-14 md:px-8 xl:px-12">
       <div className="flex flex-wrap items-center justify-between gap-8 rounded-[28px] bg-navy p-6 text-white md:p-10">
         <div className="min-w-[min(20rem,100%)] flex-1">
           <p className="mb-2 font-semibold text-yellow"><T ar="لأصحاب المحلات والبقالات" en="For shop and grocery owners" /></p>
@@ -109,7 +109,7 @@ const PERKS = [
 
 export function ValueStrip() {
   return (
-    <section className="mx-auto grid max-w-[1320px] gap-3.5 px-4 py-14 sm:grid-cols-2 md:px-6 lg:grid-cols-4">
+    <section className="w-full grid gap-3.5 px-4 py-14 sm:grid-cols-2 md:px-8 xl:px-12 lg:grid-cols-4">
       {PERKS.map((p) => (
         <div key={p.title} className="flex items-center gap-3.5 rounded-[18px] border border-line p-4">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={p.c} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={p.d} /></svg>
@@ -126,7 +126,7 @@ export function ValueStrip() {
 export function PromoBanners({ banners = [] }: { banners?: Banner[] }) {
   if (!banners.length) return null;
   return (
-    <section className="mx-auto grid max-w-[1320px] gap-5 px-4 pt-14 md:grid-cols-3 md:px-6">
+    <section className="w-full grid gap-5 px-4 pt-14 md:grid-cols-3 md:px-8 xl:px-12">
       {banners.slice(0, 3).map((b) => (
         <Link key={b.id} href={b.href ?? "/shop"} className="relative flex aspect-[4/3] items-end overflow-hidden rounded-[20px] bg-mist p-4">
           <Image src={b.image} alt="" fill sizes="(min-width:768px) 33vw, 90vw" className="object-cover" />

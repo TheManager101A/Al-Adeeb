@@ -21,7 +21,7 @@ export default function Page() {
   return (
     <StoreShell>
       <PageTitle crumbs={[{ label: "الرئيسية", en: "Home", href: "/" }, { label: "قائمة الأمنيات", en: "Wishlist" }]}><T ar="قائمة الأمنيات" en="Wishlist" /></PageTitle>
-      <section className="mx-auto max-w-[1320px] px-4 py-10 md:px-6">
+      <section className="w-full px-4 py-10 md:px-8 xl:px-12">
         <Suspense fallback={<div className="h-40" />}><Content /></Suspense>
       </section>
     </StoreShell>
