@@ -2,7 +2,7 @@
 
 import { VariantRows } from "@/components/admin/variant-rows";
 import { useActionState } from "react";
-import { changePassword, createProduct, signIn, type FormState } from "@/app/admin/actions";
+import { changePassword, createProduct, type FormState } from "@/app/admin/actions";
 
 const field = "w-full rounded-xl border-2 border-line bg-white px-4 py-3 text-[17px] outline-none focus:border-purple";
 const btn = "btn btn-primary btn-lg btn-block";
@@ -10,22 +10,6 @@ const btn = "btn btn-primary btn-lg btn-block";
 function Msg({ s }: { s: FormState }) {
   if (s.error) return <p role="alert" className="rounded-xl bg-red-50 p-3 font-bold text-red-700">{s.error}</p>;
   return null;
-}
-
-export function LoginForm() {
-  const [s, action, pending] = useActionState<FormState, FormData>(signIn, {});
-  return (
-    <form action={action} className="flex flex-col gap-4">
-      <label className="flex flex-col gap-1.5 font-bold">الإيميل
-        <input name="email" type="email" required dir="ltr" autoComplete="username" className={`${field} text-end`} />
-      </label>
-      <label className="flex flex-col gap-1.5 font-bold">كلمة السر
-        <input name="password" type="password" required dir="ltr" autoComplete="current-password" className={`${field} text-end`} />
-      </label>
-      <Msg s={s} />
-      <button disabled={pending} className={btn}>{pending ? "..." : "دخول"}</button>
-    </form>
-  );
 }
 
 export function ChangePasswordForm() {

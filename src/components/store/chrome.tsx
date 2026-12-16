@@ -21,7 +21,7 @@ const iconBtn =
 
 export function TopBar({ text }: { text?: string }) {
   return (
-    <div className="bg-navy text-sm text-yellow">
+    <div className="bg-navy text-[13.5px] text-cream">
       <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-3 px-4 py-1.5 md:px-6">
         <div className="flex items-center text-white">
           <a href="#" aria-label="Facebook" className="flex h-9 w-9 items-center justify-center"><Facebook /></a>
@@ -116,7 +116,7 @@ export function Footer({ phone, address, hours }: { phone?: string; address?: st
           <Link href="/account" className="hover:text-white"><T ar="حسابي وطلباتي" en="My account & orders" /></Link>
           <Link href="/wholesale" className="hover:text-white"><T ar="بوابة تجار الجملة" en="Wholesale portal" /></Link>
           <Link href="/track" className="hover:text-white"><T ar="تتبّع طلبيتك" en="Track your order" /></Link>
-          <Link href="/admin/login" className="hover:text-white"><T ar="دخول الموظفين" en="Staff sign in" /></Link>
+          <Link href="/account" className="hover:text-white"><T ar="دخول الموظفين" en="Staff sign in" /></Link>
         </div>
         <div className={`${col} min-w-[min(11rem,100%)] flex-1`}>
           <span className={title}><T ar="تواصل معنا" en="Contact us" /></span>
@@ -129,7 +129,7 @@ export function Footer({ phone, address, hours }: { phone?: string; address?: st
       </div>
       <div className="mx-auto flex max-w-[1320px] flex-wrap justify-between gap-2 border-t border-navy-2 px-4 py-4 text-sm text-[#d9d6e6] md:px-6">
         <span>© 2026 <T ar="معرض الأديب" en="Al-Adeeb" /></span>
-        <span dir="ltr">Designed &amp; built by <b className="text-yellow">The Manager</b></span>
+        <span dir="ltr">Designed &amp; built by <b className="text-cream">The Manager</b></span>
       </div>
     </footer>
   );

@@ -114,26 +114,28 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
-/* Al-Adeeb design tokens, taken from the logo:
-   navy wordmark, magenta (makeup), purple (cleaning), orange (perfume), yellow (glass & shine). */
+/* Al-Adeeb design tokens. The logo's four colours, softened for long screen time:
+   deep ink instead of black, a muted raspberry for actions, and pale tints for large surfaces. */
 @theme inline {
-  --color-brand: #e5007e;
-  --color-brand-deep: #b0006a;
-  --color-navy: #1b1b35;
-  --color-navy-2: #2a2950;
-  --color-purple: #652583;
-  --color-purple-soft: #f3eaf7;
-  --color-orange: #f19300;
-  --color-orange-deep: #b86e00;
-  --color-yellow: #f1ec21;
-  --color-yellow-soft: #fcfad2;
-  --color-sky: #f3eaf7;
-  --color-mist: #f6f3f8;
-  --color-pink-soft: #fce5f1;
-  --color-peach: #fdefd9;
-  --color-ink: #1b1b35;
-  --color-muted: #5a546b;
-  --color-line: #ece7ef;
+  --color-brand: #c2477f;
+  --color-brand-deep: #9e3566;
+  --color-navy: #2b2a45;
+  --color-navy-2: #3a3957;
+  --color-purple: #74508f;
+  --color-purple-soft: #f4f0f8;
+  --color-orange: #e3a24a;
+  --color-orange-deep: #9a6618;
+  --color-yellow: #eedf7a;
+  --color-yellow-soft: #fbf8e6;
+  --color-sky: #f4f0f8;
+  --color-mist: #f7f5f9;
+  --color-pink-soft: #fbf0f5;
+  --color-peach: #fbf3e6;
+  --color-ink: #2b2a45;
+  --color-muted: #66607a;
+  --color-line: #ebe7ef;
+  --color-page: #fcfbfd;
+  --color-cream: #ece3b5;
   --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
 }
@@ -143,7 +145,7 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-page);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
@@ -170,7 +172,7 @@ button {
     @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-2xl border-2 border-transparent px-6 py-2.5 text-center text-base font-bold leading-6 transition duration-150 hover:-translate-y-px active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0;
   }
   .btn-primary {
-    @apply bg-brand text-white shadow-sm hover:bg-brand-deep hover:shadow-md;
+    @apply bg-brand text-white hover:bg-brand-deep;
   }
   .btn-secondary {
     @apply border-navy bg-transparent text-navy hover:bg-navy hover:text-white;

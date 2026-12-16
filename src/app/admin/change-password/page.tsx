@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "تغيير كلمة السر | مع�
 
 async function Guard() {
   const staff = await getStaff();
-  if (!staff) redirect("/admin/login");
+  if (!staff) redirect("/account");
   return (
     <div className="w-full max-w-md rounded-[28px] bg-white p-8 shadow-xl">
       <h1 className="mb-2 text-center font-display text-3xl font-extrabold text-navy">غيّر كلمة السر</h1>

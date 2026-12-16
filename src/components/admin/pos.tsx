@@ -196,7 +196,7 @@ export function Pos({ quick, traders }: { quick: PosItem[]; traders: PosTrader[]
         <label className="flex items-center justify-between gap-3">خصم (₪)
           <input type="number" min="0" step="0.5" value={discount || ""} onChange={(e) => setDiscount(Math.min(subtotal, Math.max(0, Number(e.target.value))))} dir="ltr" className="w-28 rounded-lg border-2 border-line px-2 py-1.5 text-end" />
         </label>
-        <div className="flex items-center justify-between rounded-2xl bg-navy px-4 py-3 text-white"><span>المطلوب</span><b className="font-display text-3xl text-yellow">{money(total)}</b></div>
+        <div className="flex items-center justify-between rounded-2xl bg-navy px-4 py-3 text-white"><span>المطلوب</span><b className="font-display text-3xl text-cream">{money(total)}</b></div>
         <div className="grid grid-cols-3 gap-2">
           {(["cash", "card", "credit"] as const).map((p) => (
             <button key={p} aria-pressed={payment === p} disabled={p === "credit" && !traderId} onClick={() => setPayment(p)}

@@ -39,11 +39,11 @@ export function ProductCard({
           <Placeholder ratio={ratio} />
         )}
         {discount ? (
-          <span dir="ltr" className="absolute end-3 top-3 rounded-full bg-yellow px-3 py-1 text-[13px] font-bold text-navy">
+          <span dir="ltr" className="absolute end-3 top-3 rounded-full bg-yellow-soft border border-[#e6dca6] px-3 py-1 text-[13px] font-bold text-navy">
             -{discount}%
           </span>
         ) : product?.isNew ? (
-          <span className="absolute end-3 top-3 rounded-full bg-yellow px-3 py-1 text-[13px] font-bold text-navy"><T ar="جديد" en="New" /></span>
+          <span className="absolute end-3 top-3 rounded-full bg-yellow-soft border border-[#e6dca6] px-3 py-1 text-[13px] font-bold text-navy"><T ar="جديد" en="New" /></span>
         ) : null}
         {rich && (
           <div className="absolute start-2.5 top-2.5 flex flex-col gap-2">

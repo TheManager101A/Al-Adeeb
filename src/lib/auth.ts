@@ -24,7 +24,7 @@ export const getStaff = cache(async (): Promise<Staff | null> => {
 /** Page guard: signed in, allowed role, password already changed. */
 export async function requireStaff(allowed?: Role[]): Promise<Staff> {
   const staff = await getStaff();
-  if (!staff) redirect("/admin/login");
+  if (!staff) redirect("/account");
   if (staff.mustChangePassword) redirect("/admin/change-password");
   if (allowed && !allowed.includes(staff.role)) redirect(staff.role === "cashier" ? "/admin/pos" : "/admin");
   return staff;

@@ -102,8 +102,8 @@ export function ProductView({ product }: { product: ProductDetail }) {
 
         <div className="flex flex-col gap-5">
           <div className="flex flex-wrap gap-2">
-            {discount ? <span dir="ltr" className="rounded-full bg-yellow px-3 py-1 text-sm font-bold text-navy">-{discount}%</span> : null}
-            {product.isNew && <span className="rounded-full bg-yellow px-3 py-1 text-sm font-bold text-navy">{t("جديد", "New")}</span>}
+            {discount ? <span dir="ltr" className="rounded-full bg-yellow-soft border border-[#e6dca6] px-3 py-1 text-sm font-bold text-navy">-{discount}%</span> : null}
+            {product.isNew && <span className="rounded-full bg-yellow-soft border border-[#e6dca6] px-3 py-1 text-sm font-bold text-navy">{t("جديد", "New")}</span>}
           </div>
           <h1 className="font-display text-3xl font-extrabold leading-snug text-navy md:text-4xl">{pname}</h1>
           <div className="flex items-baseline gap-3">

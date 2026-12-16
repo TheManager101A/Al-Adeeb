@@ -7,10 +7,10 @@ import type { StoreProduct } from "@/lib/catalog";
 import { Hanger } from "./brand";
 
 const QUADS = [
-  { bg: "bg-orange", shape: "rounded-[28px_28px_8px_28px]", label: "عطور", en: "Fragrance", href: "/c/fragrance" },
-  { bg: "bg-yellow", shape: "rounded-[28px_28px_28px_8px]", label: "تلميع وزجاج", en: "Glass & shine", href: "/c/cleaning" },
-  { bg: "bg-purple", shape: "rounded-[28px_8px_28px_28px]", label: "مواد تنظيف", en: "Cleaning", href: "/c/cleaning" },
-  { bg: "bg-brand", shape: "rounded-[8px_28px_28px_28px]", label: "مكياج", en: "Makeup", href: "/c/makeup" },
+  { bg: "bg-peach", fg: "text-orange", shape: "rounded-[28px_28px_8px_28px]", label: "عطور", en: "Fragrance", href: "/c/fragrance" },
+  { bg: "bg-yellow-soft", fg: "text-[#c9b43a]", shape: "rounded-[28px_28px_28px_8px]", label: "تلميع وزجاج", en: "Glass & shine", href: "/c/cleaning" },
+  { bg: "bg-purple-soft", fg: "text-purple", shape: "rounded-[28px_8px_28px_28px]", label: "مواد تنظيف", en: "Cleaning", href: "/c/cleaning" },
+  { bg: "bg-pink-soft", fg: "text-brand", shape: "rounded-[8px_28px_28px_28px]", label: "مكياج", en: "Makeup", href: "/c/makeup" },
 ];
 
 /** Hero: copy on one side, the logo's four coloured squares (with product photos when there are any) on the other. */
@@ -18,8 +18,8 @@ export function Hero({ banner, picks = [] }: { banner?: Banner; picks?: StorePro
   return (
     <section className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-10 px-4 pb-6 pt-8 md:px-6 md:pt-12">
       <div className="flex min-w-[min(20rem,100%)] flex-1 flex-col items-start gap-5">
-        <span className="rounded-full bg-yellow-soft px-4 py-1.5 text-sm font-semibold text-navy"><T ar="مفرق للبيت · جملة للمحلات" en="Retail for homes · Wholesale for shops" /></span>
-        <h1 className="font-display text-4xl font-extrabold leading-[1.25] text-navy md:text-6xl">
+        <span className="rounded-full bg-purple-soft px-4 py-1.5 text-sm font-semibold text-purple"><T ar="مفرق للبيت · جملة للمحلات" en="Retail for homes · Wholesale for shops" /></span>
+        <h1 className="font-display text-4xl font-bold leading-[1.3] text-navy md:text-[3.4rem]">
           <T ar="كل ما يلزم بيتك وجمالك" en="Everything for your home and beauty" /><br />
           <span className="text-brand"><T ar="بسعر التوفير" en="at saving prices" /></span>
         </h1>
@@ -38,13 +38,13 @@ export function Hero({ banner, picks = [] }: { banner?: Banner; picks?: StorePro
           </Link>
         ) : (
           QUADS.map((q, i) => (
-            <Link key={q.label} href={q.href} className={`relative aspect-square overflow-hidden ${q.shape} ${q.bg}`}>
+            <Link key={q.label} href={q.href} className={`relative aspect-square overflow-hidden border border-line transition hover:-translate-y-0.5 ${q.shape} ${q.bg}`}>
               {picks[i]?.image ? (
-                <Image src={picks[i].image!} alt="" fill sizes="(min-width:768px) 20vw, 45vw" className="object-cover mix-blend-multiply" />
+                <Image src={picks[i].image!} alt="" fill sizes="(min-width:768px) 20vw, 45vw" className="object-cover" />
               ) : (
-                <Hanger className="absolute inset-0 m-auto h-1/2 w-1/2 text-white/70" strokeWidth={5} />
+                <Hanger className={`absolute inset-0 m-auto h-[42%] w-[42%] opacity-60 ${q.fg}`} strokeWidth={4} />
               )}
-              <span className="absolute bottom-3.5 start-3.5 rounded-full bg-white px-3.5 py-1 text-sm font-semibold text-navy"><T ar={q.label} en={q.en} /></span>
+              <span className="absolute bottom-3.5 start-3.5 rounded-full bg-white/90 px-3.5 py-1 text-sm font-semibold text-navy"><T ar={q.label} en={q.en} /></span>
             </Link>
           ))
         )}
@@ -58,8 +58,8 @@ export function CategoryTiles() {
     <section className="mx-auto max-w-[1320px] px-4 pt-6 md:px-6">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {CATEGORY_TILES.map((c) => (
-          <Link key={c.href} href={c.href} className={`flex flex-col gap-2 rounded-[20px] p-5 transition hover:-translate-y-0.5 ${c.soft}`}>
-            <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${c.color} ${c.dark ? "text-navy" : "text-white"}`}>
+          <Link key={c.href} href={c.href} className={`flex flex-col gap-2 rounded-[20px] border border-line p-5 transition hover:-translate-y-0.5 ${c.soft}`}>
+            <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-white ${c.icon}`}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={c.d} /></svg>
             </span>
             <b className="font-display text-lg text-navy"><T ar={c.label} en={c.en} /></b>
@@ -74,17 +74,17 @@ export function CategoryTiles() {
 /** Dark band that explains wholesale accounts. */
 export function WholesaleBand() {
   const steps = [
-    { n: "1", c: "text-yellow", ar: "تاخذ حسابك من الإدارة", en: "Get your account from us" },
-    { n: "2", c: "text-orange", ar: "تختار البضاعة بأسعار الجملة", en: "Pick goods at wholesale prices" },
-    { n: "3", c: "text-[#ff5db1]", ar: "طلبيتك بتوصل للمالك فورًا", en: "Your order reaches the owner at once" },
+    { n: "1", c: "text-[#eadf9a]", ar: "تاخذ حسابك من الإدارة", en: "Get your account from us" },
+    { n: "2", c: "text-[#eec089]", ar: "تختار البضاعة بأسعار الجملة", en: "Pick goods at wholesale prices" },
+    { n: "3", c: "text-[#e59bbd]", ar: "طلبيتك بتوصل للمالك فورًا", en: "Your order reaches the owner at once" },
   ];
   return (
     <section className="mx-auto max-w-[1320px] px-4 pt-14 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-8 rounded-[28px] bg-navy p-7 text-white md:p-10">
         <div className="min-w-[min(20rem,100%)] flex-1">
-          <p className="mb-2 font-semibold text-yellow"><T ar="لأصحاب المحلات والبقالات" en="For shop and grocery owners" /></p>
+          <p className="mb-2 font-semibold text-[#eadf9a]"><T ar="لأصحاب المحلات والبقالات" en="For shop and grocery owners" /></p>
           <h2 className="font-display text-3xl font-extrabold leading-snug md:text-4xl"><T ar="عندك محل؟ اطلب بالجملة من حسابك الخاص" en="Own a shop? Order wholesale from your own account" /></h2>
-          <p className="mt-3 max-w-xl leading-8 text-[#d9d6e6]"><T ar="الإدارة بتفتحلك حساب ببريد وكلمة سر خاصة فيك. بتشوف أسعار الجملة والكميات بالكرتونة، بتختار طلبيتك وبتوصل مباشرة للمالك." en="We open an account for you with your own email and password. You see wholesale prices and carton sizes, choose your order, and it goes straight to the owner." /></p>
+          <p className="mt-3 max-w-xl leading-8 text-[#d6d3e3]"><T ar="الإدارة بتفتحلك حساب ببريد وكلمة سر خاصة فيك. بتشوف أسعار الجملة والكميات بالكرتونة، بتختار طلبيتك وبتوصل مباشرة للمالك." en="We open an account for you with your own email and password. You see wholesale prices and carton sizes, choose your order, and it goes straight to the owner." /></p>
         </div>
         <div className="grid min-w-[min(20rem,100%)] flex-1 grid-cols-3 gap-3">
           {steps.map((s) => (

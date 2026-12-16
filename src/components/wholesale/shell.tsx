@@ -17,7 +17,7 @@ export async function TraderBand({ trader, active }: { trader: Trader; active: s
     <div className="bg-purple text-white">
       <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-4 py-6 md:px-6">
         <div>
-          <p className="text-sm font-semibold text-yellow">بوابة تجار الجملة{trader.tier === "vip" ? " · كبار التجار" : ""}</p>
+          <p className="text-sm font-semibold text-cream">بوابة تجار الجملة{trader.tier === "vip" ? " · كبار التجار" : ""}</p>
           <h1 className="font-display text-3xl font-extrabold">أهلًا، {trader.shopName}</h1>
         </div>
         <div className="flex flex-wrap gap-2.5">

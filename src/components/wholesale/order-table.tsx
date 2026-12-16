@@ -137,7 +137,7 @@ export function WholesaleOrderTable({ items, categories }: { items: WholesaleIte
         <div className="flex justify-between text-[15px] text-[#d9d6e6]"><span>عدد الأصناف</span><b className="text-white">{picked.length}</b></div>
         <div className="flex justify-between text-[15px] text-[#d9d6e6]"><span>عدد الكراتين</span><b className="text-white">{cartons}</b></div>
         <div className="flex justify-between text-[15px] text-[#d9d6e6]"><span>عدد الحبات</span><b className="text-white">{pieces}</b></div>
-        <div className="flex justify-between border-t border-navy-2 pt-3 text-xl"><b>الإجمالي</b><b className="font-display text-yellow">{money(total)}</b></div>
+        <div className="flex justify-between border-t border-navy-2 pt-3 text-xl"><b>الإجمالي</b><b className="font-display text-cream">{money(total)}</b></div>
         <label className="flex flex-col gap-1.5 text-sm text-[#d9d6e6]">ملاحظة للإدارة
           <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={1000} className="rounded-xl bg-white p-3 text-[15px] text-navy outline-none" />
         </label>

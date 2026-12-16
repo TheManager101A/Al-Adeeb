@@ -9,25 +9,10 @@ import { createServerSupabase } from "@/lib/supabase/server";
 
 export type FormState = { error?: string; ok?: string };
 
-export async function signIn(_p: FormState, fd: FormData): Promise<FormState> {
-  const email = String(fd.get("email") ?? "").trim().toLowerCase();
-  const password = String(fd.get("password") ?? "");
-  if (!email || !password) return { error: "اكتب الإيميل وكلمة السر" };
-  const db = await createServerSupabase();
-  const { error } = await db.auth.signInWithPassword({ email, password });
-  if (error) return { error: "الإيميل أو كلمة السر غير صحيحة" };
-  const staff = await getStaff();
-  if (!staff) {
-    await db.auth.signOut();
-    return { error: "هذا الحساب ما إله صلاحية دخول للإدارة" };
-  }
-  redirect(staff.mustChangePassword ? "/admin/change-password" : staff.role === "cashier" ? "/admin/pos" : "/admin");
-}
-
 export async function signOut() {
   const db = await createServerSupabase();
   await db.auth.signOut();
-  redirect("/admin/login");
+  redirect("/account");
 }
 
 export async function changePassword(_p: FormState, fd: FormData): Promise<FormState> {
@@ -38,7 +23,7 @@ export async function changePassword(_p: FormState, fd: FormData): Promise<FormS
   if (password === "123456789") return { error: "اختر كلمة سر غير الافتراضية" };
   if (password !== confirm) return { error: "كلمتا السر غير متطابقتين" };
   const staff = await getStaff();
-  if (!staff) redirect("/admin/login");
+  if (!staff) redirect("/account");
   const db = await createServerSupabase();
   const { error } = await db.auth.updateUser({ password });
   if (error) return { error: "ما قدرت أغيّر كلمة السر: " + error.message };

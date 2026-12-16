@@ -34,11 +34,11 @@ async function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-[#f6f4f9] md:flex-row">
       <aside className="print:hidden flex flex-col gap-5 bg-navy p-5 text-white md:w-[264px] md:min-h-screen md:shrink-0">
-        <div className="flex flex-col gap-2"><Logo rounded href={home} /><p className="px-1 text-[13px] font-semibold text-yellow">نظام الإدارة والمحاسبة</p></div>
+        <div className="flex flex-col gap-2"><Logo rounded href={home} /><p className="px-1 text-[13px] font-semibold text-cream">نظام الإدارة والمحاسبة</p></div>
         <NavLinks items={NAV.filter((n) => n.roles.includes(staff.role)).map(({ href, label }) => ({ href, label }))} />
         {staff.role === "owner" && (
           <div className="flex flex-col gap-1 border-t border-navy-2 pt-4">
-            <p className="px-3.5 pb-1 text-sm font-bold text-yellow">إدارة المتجر</p>
+            <p className="px-3.5 pb-1 text-sm font-bold text-cream">إدارة المتجر</p>
             <NavLinks items={STORE_NAV} />
           </div>
         )}

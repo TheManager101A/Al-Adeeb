@@ -25,7 +25,7 @@ export async function traderSignIn(_p: WState, fd: FormData): Promise<WState> {
 export async function traderSignOut() {
   const db = await createServerSupabase();
   await db.auth.signOut();
-  redirect("/wholesale/login");
+  redirect("/account");
 }
 
 export async function changeTraderPassword(_p: WState, fd: FormData): Promise<WState> {
