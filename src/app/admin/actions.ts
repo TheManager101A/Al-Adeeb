@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { parseVariantRows } from "@/lib/variant-rows";
 import { getStaff } from "@/lib/auth";
 import { createServerSupabase } from "@/lib/supabase/server";
+import { passwordChangeError } from "@/lib/auth-errors";
 
 export type FormState = { error?: string; ok?: string };
 
@@ -26,7 +27,7 @@ export async function changePassword(_p: FormState, fd: FormData): Promise<FormS
   if (!staff) redirect("/account");
   const db = await createServerSupabase();
   const { error } = await db.auth.updateUser({ password });
-  if (error) return { error: "ما قدرت أغيّر كلمة السر: " + error.message };
+  if (error) return { error: passwordChangeError(error) };
   const { error: markErr } = await db.rpc("adeeb_mark_password_changed");
   if (markErr) return { error: "تغيّرت كلمة السر لكن ما انحفظت الحالة: " + markErr.message };
   redirect(staff.role === "cashier" ? "/admin/pos" : "/admin");

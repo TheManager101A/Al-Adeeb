@@ -22,7 +22,7 @@ export function ChangePasswordForm() {
       <label className="flex flex-col gap-1.5 font-bold">تأكيد كلمة السر
         <input name="confirm" type="password" required minLength={10} dir="ltr" autoComplete="new-password" className={`${field} text-end`} />
       </label>
-      <p className="text-sm text-muted">10 أحرف على الأقل، فيها أحرف وأرقام.</p>
+      <p className="text-sm text-muted">10 أحرف على الأقل، فيها أحرف وأرقام، ومختلفة عن كلمة السر المؤقتة.</p>
       <Msg s={s} />
       <button disabled={pending} className={btn}>{pending ? "..." : "حفظ ومتابعة"}</button>
     </form>

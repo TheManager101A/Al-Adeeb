@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getTrader } from "@/lib/trader";
 import { createServerSupabase } from "@/lib/supabase/server";
+import { passwordChangeError } from "@/lib/auth-errors";
 
 export type WState = { error?: string; ok?: string; number?: number; total?: number };
 
@@ -38,7 +39,7 @@ export async function changeTraderPassword(_p: WState, fd: FormData): Promise<WS
   if (!trader) redirect("/wholesale/login");
   const db = await createServerSupabase();
   const { error } = await db.auth.updateUser({ password });
-  if (error) return { error: "ما قدرت أغيّر كلمة السر: " + error.message };
+  if (error) return { error: passwordChangeError(error) };
   await db.rpc("adeeb_mark_password_changed");
   redirect("/wholesale");
 }
