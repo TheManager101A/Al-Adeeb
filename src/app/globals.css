@@ -114,28 +114,27 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
-/* Al-Adeeb design tokens. The logo's four colours, softened for long screen time:
-   deep ink instead of black, a muted raspberry for actions, and pale tints for large surfaces. */
+/* Al-Adeeb design tokens, from the logo colours: clear and readable, a notch calmer than the print logo. */
 @theme inline {
-  --color-brand: #c2477f;
-  --color-brand-deep: #9e3566;
-  --color-navy: #2b2a45;
-  --color-navy-2: #3a3957;
-  --color-purple: #74508f;
-  --color-purple-soft: #f4f0f8;
-  --color-orange: #e3a24a;
-  --color-orange-deep: #9a6618;
-  --color-yellow: #eedf7a;
-  --color-yellow-soft: #fbf8e6;
-  --color-sky: #f4f0f8;
-  --color-mist: #f7f5f9;
-  --color-pink-soft: #fbf0f5;
-  --color-peach: #fbf3e6;
-  --color-ink: #2b2a45;
-  --color-muted: #66607a;
-  --color-line: #ebe7ef;
-  --color-page: #fcfbfd;
-  --color-cream: #ece3b5;
+  --color-brand: #d6246e;
+  --color-brand-deep: #ad1a58;
+  --color-navy: #1f1e3b;
+  --color-navy-2: #302f52;
+  --color-purple: #6b2f8e;
+  --color-purple-soft: #f1e8f6;
+  --color-orange: #f0a02e;
+  --color-orange-deep: #a8650a;
+  --color-yellow: #f2df45;
+  --color-yellow-soft: #fbf4c9;
+  --color-sky: #f1e8f6;
+  --color-mist: #f5f2f8;
+  --color-pink-soft: #fce6f0;
+  --color-peach: #fdebd2;
+  --color-ink: #1f1e3b;
+  --color-muted: #55506a;
+  --color-line: #e5dfeb;
+  --color-page: #ffffff;
+  --color-cream: #f2df45;
   --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
 }

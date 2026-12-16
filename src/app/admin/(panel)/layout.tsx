@@ -33,23 +33,45 @@ async function Shell({ children }: { children: React.ReactNode }) {
   const home = staff.role === "cashier" ? "/admin/pos" : "/admin";
   return (
     <div className="flex min-h-screen flex-col bg-[#f6f4f9] md:flex-row">
-      <aside className="print:hidden flex flex-col gap-5 bg-navy p-5 text-white md:w-[264px] md:min-h-screen md:shrink-0">
-        <div className="flex flex-col gap-2"><Logo rounded href={home} /><p className="px-1 text-[13px] font-semibold text-cream">نظام الإدارة والمحاسبة</p></div>
+      <aside className="print:hidden flex flex-col gap-4 bg-navy p-4 text-white md:w-[264px] md:min-h-screen md:shrink-0 md:gap-5 md:p-5">
+        <div className="flex items-center justify-between gap-3 md:flex-col md:items-stretch md:gap-2"><Logo rounded size="sm" href={home} /><p className="px-1 text-[13px] font-semibold text-cream">نظام الإدارة والمحاسبة</p></div>
+        <details className="group md:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-xl bg-white/10 px-4 font-semibold">
+            القائمة
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="transition group-open:rotate-180"><path d="M6 9l6 6 6-6" /></svg>
+          </summary>
+          <div className="mt-3 flex flex-col gap-4">
         <NavLinks items={NAV.filter((n) => n.roles.includes(staff.role)).map(({ href, label }) => ({ href, label }))} />
-        {staff.role === "owner" && (
-          <div className="flex flex-col gap-1 border-t border-navy-2 pt-4">
-            <p className="px-3.5 pb-1 text-sm font-bold text-cream">إدارة المتجر</p>
-            <NavLinks items={STORE_NAV} />
+          {staff.role === "owner" && (
+            <div className="flex flex-col gap-1 border-t border-navy-2 pt-4">
+              <p className="px-3.5 pb-1 text-sm font-bold text-cream">إدارة المتجر</p>
+              <NavLinks items={STORE_NAV} />
+            </div>
+          )}
+            <div className="flex flex-wrap items-center gap-3 border-t border-navy-2 pt-4 text-sm">
+              <span className="font-bold">{staff.fullName} · {ROLE_LABEL[staff.role]}</span>
+              <form action={signOut}><button className="btn btn-light btn-sm">خروج</button></form>
+              <Link href="/" className="text-white underline">عرض المتجر</Link>
+            </div>
           </div>
-        )}
-        <div className="mt-auto flex flex-col gap-2 border-t border-navy-2 pt-4 text-sm">
+        </details>
+        <div className="hidden flex-col gap-5 md:flex">
+        <NavLinks items={NAV.filter((n) => n.roles.includes(staff.role)).map(({ href, label }) => ({ href, label }))} />
+          {staff.role === "owner" && (
+            <div className="flex flex-col gap-1 border-t border-navy-2 pt-4">
+              <p className="px-3.5 pb-1 text-sm font-bold text-cream">إدارة المتجر</p>
+              <NavLinks items={STORE_NAV} />
+            </div>
+          )}
+          </div>
+        <div className="mt-auto hidden flex-col gap-2 border-t border-navy-2 pt-4 text-sm md:flex">
           <span className="font-bold">{staff.fullName} · {ROLE_LABEL[staff.role]}</span>
           <span dir="ltr" className="text-start text-white">{staff.email}</span>
           <form action={signOut}><button className="btn btn-light btn-sm">خروج</button></form>
           <Link href="/" className="text-white underline">عرض المتجر</Link>
         </div>
       </aside>
-      <div className="min-w-0 flex-1 p-4 md:p-8">{children}</div>
+      <div className="min-w-0 flex-1 p-3 sm:p-4 md:p-8">{children}</div>
     </div>
   );
 }

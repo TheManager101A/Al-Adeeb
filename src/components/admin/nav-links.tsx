@@ -26,7 +26,7 @@ const ICONS: Record<string, string> = {
 export function NavLinks({ items }: { items: { href: string; label: string }[] }) {
   const path = usePathname();
   return (
-    <nav className="flex flex-row flex-wrap gap-1 md:flex-col" aria-label="قائمة الإدارة">
+    <nav className="grid grid-cols-2 gap-1 sm:grid-cols-3 md:flex md:flex-col" aria-label="قائمة الإدارة">
       {items.map((n) => {
         const active = n.href === "/admin" ? path === "/admin" : path.startsWith(n.href);
         return (

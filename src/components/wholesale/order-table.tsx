@@ -68,7 +68,7 @@ export function WholesaleOrderTable({ items, categories }: { items: WholesaleIte
     <div className="flex flex-wrap items-start gap-6">
       <div className="min-w-0 flex-[999_1_620px]">
         <div className="mb-4 flex flex-wrap items-center gap-2.5">
-          <label className="flex min-h-12 flex-[1_1_260px] items-center gap-2 rounded-2xl bg-mist px-4">
+          <label className="flex min-h-12 w-full items-center gap-2 rounded-2xl bg-mist px-4 sm:w-auto sm:flex-[1_1_260px]">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="text-muted"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
             <span className="sr-only">بحث</span>
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث بالاسم أو امسح الباركود…" className="min-w-0 flex-1 bg-transparent outline-none" />
@@ -83,7 +83,35 @@ export function WholesaleOrderTable({ items, categories }: { items: WholesaleIte
           </label>
         </div>
 
-        <div className="overflow-x-auto rounded-[18px] border border-line bg-white">
+        {/* Phones: one card per product */}
+        <ul className="flex flex-col gap-3 md:hidden">
+          {shown.map((i) => {
+            const n = qty[i.variantId] ?? 0;
+            const maxCartons = Math.floor(i.stock / i.packSize);
+            return (
+              <li key={i.variantId} className={`flex gap-3 rounded-2xl border p-3 ${n ? "border-purple bg-purple-soft/60" : "border-line bg-white"}`}>
+                <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-mist">
+                  {i.image && <Image src={i.image} alt="" fill sizes="64px" className="object-cover" />}
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <b className="leading-snug">{i.name}{i.size ? ` · ${i.size}` : ""}</b>
+                  <span className="text-sm text-muted">{money(i.unitPrice)} للحبة · كرتونة {i.packSize} حبة</span>
+                  <div className="mt-1 flex items-center justify-between gap-2">
+                    <div dir="ltr" className="inline-flex items-center rounded-xl border border-line bg-white">
+                      <button type="button" aria-label={`إنقاص ${i.name}`} disabled={!n} onClick={() => set(i.variantId, n - 1)} className="h-11 w-11 text-lg disabled:opacity-30">−</button>
+                      <span className="w-8 text-center font-bold">{n}</span>
+                      <button type="button" aria-label={`زيادة ${i.name}`} disabled={n >= maxCartons} onClick={() => set(i.variantId, n + 1)} className="h-11 w-11 text-lg disabled:opacity-30">+</button>
+                    </div>
+                    <b className={n ? "text-navy" : "text-muted"}>{maxCartons < 1 ? "غير متوفر" : money(n * i.packSize * i.unitPrice)}</b>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+          {!shown.length && <li className="rounded-2xl bg-mist p-8 text-center text-muted">ما في أصناف بهذا البحث.</li>}
+        </ul>
+
+        <div className="hidden overflow-x-auto rounded-[18px] border border-line bg-white md:block">
           <table className="w-full min-w-[720px] border-separate border-spacing-0 text-[15px]">
             <thead>
               <tr className="bg-mist text-start text-sm text-muted">
@@ -132,7 +160,7 @@ export function WholesaleOrderTable({ items, categories }: { items: WholesaleIte
         </div>
       </div>
 
-      <aside className="sticky top-4 flex flex-[1_1_300px] flex-col gap-3 rounded-[22px] bg-navy p-6 text-white">
+      <aside className="flex w-full flex-[1_1_300px] flex-col gap-3 rounded-[22px] bg-navy p-5 text-white md:sticky md:top-4 md:w-auto md:p-6">
         <h2 className="font-display text-xl font-bold">طلبيتك</h2>
         <div className="flex justify-between text-[15px] text-[#d9d6e6]"><span>عدد الأصناف</span><b className="text-white">{picked.length}</b></div>
         <div className="flex justify-between text-[15px] text-[#d9d6e6]"><span>عدد الكراتين</span><b className="text-white">{cartons}</b></div>
