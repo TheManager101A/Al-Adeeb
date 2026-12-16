@@ -266,7 +266,6 @@ export async function saveSettings(_p: FS, fd: FormData): Promise<FS> {
     { key: "store_phone", value: str(fd, "store_phone") },
     { key: "store_address", value: str(fd, "store_address") },
     { key: "opening_hours", value: str(fd, "opening_hours") },
-    { key: "announcement", value: str(fd, "announcement") },
     { key: "privacy_policy", value: String(fd.get("privacy_policy") ?? "") },
     { key: "refund_policy", value: String(fd.get("refund_policy") ?? "") },
   ];

@@ -3,6 +3,7 @@ import { MENU } from "@/lib/catalog";
 import { LangSwitch, T } from "@/lib/i18n";
 import { Logo } from "./brand";
 import { CartButton } from "./cart";
+import { SearchField } from "./search-field";
 
 const Facebook = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -16,25 +17,28 @@ const Instagram = () => (
   </svg>
 );
 
-const iconBtn =
-  "flex h-11 w-11 items-center justify-center rounded-xl text-navy transition hover:bg-mist";
+const TikTok = () => (
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5.1-2.8-.3-4-1.1v6.3c0 3.6-2.7 5.7-5.6 5.7A5.5 5.5 0 015.5 15.5c0-3.4 3-5.9 6.4-5.3v3.3c-1.6-.4-3.1.6-3.1 2.1 0 1.2 1 2.2 2.2 2.2 1.4 0 2.3-.9 2.3-2.6V3h3.3z" />
+  </svg>
+);
 
-export function TopBar({ text }: { text?: string }) {
+/** Facebook, Instagram and TikTok (links are set once the store pages exist). */
+export function Socials({ className = "", dark = false }: { className?: string; dark?: boolean }) {
+  const c = dark
+    ? "flex h-10 w-10 items-center justify-center rounded-full bg-navy-2 text-white hover:bg-brand"
+    : "flex h-10 w-10 items-center justify-center rounded-xl text-navy hover:bg-mist hover:text-brand";
   return (
-    <div className="bg-navy text-[13.5px] text-cream">
-      <div className="w-full flex flex-wrap items-center justify-between gap-3 px-4 py-1.5 md:px-8 xl:px-12">
-        <div className="flex items-center text-white">
-          <a href="#" aria-label="Facebook" className="flex h-9 w-9 items-center justify-center"><Facebook /></a>
-          <a href="#" aria-label="Instagram" className="flex h-9 w-9 items-center justify-center"><Instagram /></a>
-        </div>
-        <span className="hidden font-semibold sm:block">
-          {text || <T ar="توصيل لكل المناطق · دفع عند الاستلام · أسعار خاصة لتجار الجملة" en="Delivery everywhere · Cash on delivery · Special prices for wholesale traders" />}
-        </span>
-        <div className="text-white"><LangSwitch /></div>
-      </div>
+    <div className={`items-center gap-0.5 ${className}`}>
+      <a href="#" aria-label="Facebook" className={c}><Facebook /></a>
+      <a href="#" aria-label="Instagram" className={c}><Instagram /></a>
+      <a href="#" aria-label="TikTok" className={c}><TikTok /></a>
     </div>
   );
 }
+
+const iconBtn =
+  "flex h-11 w-11 items-center justify-center rounded-xl text-navy transition hover:bg-mist";
 
 const SearchIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
@@ -48,9 +52,11 @@ export function Header() {
         <form action="/search" role="search" className="order-3 flex min-h-12 w-full items-center gap-2 rounded-2xl bg-mist px-4 text-muted md:order-none md:w-auto md:flex-1">
           <SearchIcon />
           <label htmlFor="site-q" className="sr-only"><T ar="بحث" en="Search" /></label>
-          <input id="site-q" name="q" type="search" placeholder="ابحث باسم المنتج أو الماركة…" className="min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none" />
+          <SearchField />
         </form>
         <div className="ms-auto flex items-center gap-1 md:ms-0">
+          <Socials className="hidden xl:flex" />
+          <LangSwitch />
           <Link href="/account" className="hidden min-h-11 items-center gap-2 rounded-xl px-3 font-semibold text-navy hover:bg-mist sm:flex">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg>
             <T ar="حسابي" en="Account" />
@@ -76,6 +82,7 @@ export function Header() {
                 </Link>
               ))}
               <Link href="/wholesale" className="mt-1 block rounded-xl bg-purple-soft px-4 py-3 font-semibold text-purple"><T ar="دخول التجار" en="Traders" /></Link>
+              <Socials className="mt-2 flex justify-center border-t border-line pt-2" />
             </nav>
           </details>
         </div>
@@ -100,10 +107,7 @@ export function Footer({ phone, address, hours }: { phone?: string; address?: st
         <div className="flex min-w-[min(18rem,100%)] flex-[2] flex-col items-start gap-3.5 text-[#d9d6e6]">
           <Logo rounded />
           <p className="max-w-sm leading-7"><T ar="معرض الأديب للكوزمتكس ومواد التنظيف. مفرق للبيت وجملة للمحلات." en="Al-Adeeb cosmetics and cleaning products. Retail for homes, wholesale for shops." /></p>
-          <div className="flex gap-1 text-white">
-            <a href="#" aria-label="Facebook" className="flex h-10 w-10 items-center justify-center rounded-full bg-navy-2"><Facebook /></a>
-            <a href="#" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full bg-navy-2"><Instagram /></a>
-          </div>
+          <Socials dark className="flex gap-1.5" />
         </div>
         <div className={`${col} min-w-[min(10rem,100%)] flex-1`}>
           <span className={title}><T ar="الأقسام" en="Departments" /></span>

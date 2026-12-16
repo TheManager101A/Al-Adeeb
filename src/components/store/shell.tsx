@@ -1,16 +1,11 @@
 import { Suspense } from "react";
 import { T } from "@/lib/i18n";
 import { getStoreSettings } from "@/lib/settings";
-import { Footer, Header, TopBar, WhatsAppFab } from "./chrome";
+import { Footer, Header, WhatsAppFab } from "./chrome";
 
 async function Whats() {
   const { whatsapp } = await getStoreSettings();
   return whatsapp ? <WhatsAppFab number={whatsapp} /> : null;
-}
-
-async function Bar() {
-  const { announcement } = await getStoreSettings();
-  return <TopBar text={announcement} />;
 }
 
 async function Foot() {
@@ -21,7 +16,6 @@ async function Foot() {
 export function StoreShell({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Suspense fallback={<TopBar />}><Bar /></Suspense>
       <Header />
       <main>{children}</main>
       <Suspense fallback={<Footer />}><Foot /></Suspense>

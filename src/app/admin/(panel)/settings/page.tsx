@@ -22,7 +22,6 @@ async function Content() {
           <Field label="توصيل الداخل (₪)"><input name="fee_inside" type="number" min={0} step="0.5" defaultValue={fee("inside")} dir="ltr" className={inputCls} /></Field>
         </div>
         <Field label="توصيل مجاني للطلبات فوق (₪، صفر = لا يوجد)"><input name="free_delivery_over" type="number" min={0} step="1" defaultValue={txt("free_delivery_over") || 0} dir="ltr" className={inputCls} /></Field>
-        <Field label="الشريط العلوي بالمتجر"><input name="announcement" defaultValue={txt("announcement")} className={inputCls} /></Field>
         <Field label="رقم واتساب (مع رمز الدولة، بدون +)"><input name="whatsapp" defaultValue={txt("whatsapp")} dir="ltr" placeholder="9705XXXXXXXX" className={inputCls} /></Field>
         <Field label="هاتف المتجر"><input name="store_phone" defaultValue={txt("store_phone")} dir="ltr" className={inputCls} /></Field>
         <Field label="عنوان المعرض"><input name="store_address" defaultValue={txt("store_address")} className={inputCls} /></Field>

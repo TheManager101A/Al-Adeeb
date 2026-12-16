@@ -55,7 +55,7 @@ export function CheckoutForm({ zones = [], freeOver = 0 }: { zones?: DeliveryZon
                 </label>
               ))}
             </div>
-            {freeOver > 0 && <p className="text-sm text-muted">{t(`توصيل مجاني للطلبات فوق ${money(freeOver)}`, `Free delivery over ${money(freeOver)}`)}</p>}
+            {freeOver > 0 && <p className="text-sm text-muted">{t(`توصيل مجاني للطلبات فوق ${money(freeOver)}`, `Free delivery over ${money(freeOver)}`, `משלוח חינם בהזמנות מעל ${money(freeOver)}`)}</p>}
           </fieldset>
         )}
         <label className="flex flex-col gap-1.5 font-bold">{t("المدينة / البلدة", "City / town")}
