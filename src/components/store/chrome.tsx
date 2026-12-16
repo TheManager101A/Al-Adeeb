@@ -55,7 +55,7 @@ export function Header() {
           <SearchField />
         </form>
         <div className="ms-auto flex items-center gap-1 md:ms-0">
-          <Socials className="hidden xl:flex" />
+          <Socials className="hidden md:flex" />
           <LangSwitch />
           <Link href="/account" className="hidden min-h-11 items-center gap-2 rounded-xl px-3 font-semibold text-navy hover:bg-mist sm:flex">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg>
