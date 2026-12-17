@@ -134,7 +134,7 @@ export function Footer({ phone, address, hours }: { phone?: string; address?: st
       </div>
       <div className="w-full flex flex-wrap justify-between gap-2 border-t border-navy-2 px-4 py-4 text-sm text-[#d9d6e6] md:px-8 xl:px-12">
         <span>© 2026 <T ar="معرض الأديب" en="Al-Adeeb" /></span>
-        <span dir="ltr">Designed &amp; built by <b className="text-cream">The Manager</b></span>
+        <span dir="ltr">Designed &amp; built by <a href="https://themanager101.com/ar#top" target="_blank" rel="noopener noreferrer" className="font-bold text-cream underline-offset-4 hover:underline">The Manager</a></span>
       </div>
     </footer>
   );
