@@ -52,6 +52,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
               <span className="font-bold">{staff.fullName} · {ROLE_LABEL[staff.role]}</span>
               <form action={signOut}><button className="btn btn-light btn-sm">خروج</button></form>
               <Link href="/" className="text-white underline">عرض المتجر</Link>
+              <p dir="ltr" className="mt-2 w-full border-t border-navy-2 pt-3 text-start text-xs text-white/90">Designed &amp; built by <a href="https://themanager101.com/ar#top" target="_blank" rel="noopener noreferrer" className="font-extrabold text-cream underline-offset-4 hover:underline">The Manager</a></p>
             </div>
           </div>
         </details>
@@ -69,6 +70,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
           <span dir="ltr" className="text-start text-white">{staff.email}</span>
           <form action={signOut}><button className="btn btn-light btn-sm">خروج</button></form>
           <Link href="/" className="text-white underline">عرض المتجر</Link>
+          <p dir="ltr" className="mt-2 border-t border-navy-2 pt-3 text-start text-xs text-white/90">Designed &amp; built by <a href="https://themanager101.com/ar#top" target="_blank" rel="noopener noreferrer" className="font-extrabold text-cream underline-offset-4 hover:underline">The Manager</a></p>
         </div>
       </aside>
       <div className="min-w-0 flex-1 p-3 sm:p-4 md:p-8">{children}</div>
